@@ -207,3 +207,4 @@ _external/
 evals/behavioral-analysis/scripts/scan_results.json
 evals/behavioral-analysis/scripts/*_server.py
 evals/behavioral-analysis/scripts/*_server.js
+.vercel

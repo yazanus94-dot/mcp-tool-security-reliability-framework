@@ -212,3 +212,6 @@ module = [
     "mcp.*",
 ]
 ignore_missing_imports = true
+
+[tool.vercel]
+entrypoint = "api.index:app"
