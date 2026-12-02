@@ -34,7 +34,7 @@ Options:
     --output-file=FILE  Save results to file. Default: None (print to stdout)
 
 Example:
-    python advanced_scanning.py https://mcp-server.example.com --api-key=<REDACTED> --endpoint-url=https://eu.api.inspect.aidefense.security.cisco.com/api/v1 --output=json --severity=high
+    python advanced_scanning.py https://mcp-server.example.com --api-key=your_api_key --endpoint-url=https://eu.api.inspect.aidefense.security.cisco.com/api/v1 --output=json --severity=high
 """
 
 import argparse

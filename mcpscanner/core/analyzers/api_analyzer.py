@@ -50,7 +50,7 @@ class ApiAnalyzer(BaseAnalyzer):
     Example:
         >>> from mcpscanner import Config
         >>> from mcpscanner.analyzers import ApiAnalyzer
-        >>> config = Config(api_key=<REDACTED>, endpoint_url="https://eu.api.inspect.aidefense.security.cisco.com/api/v1")
+        >>> config = Config(api_key="your_api_key", endpoint_url="https://eu.api.inspect.aidefense.security.cisco.com/api/v1")
         >>> analyzer = ApiAnalyzer(config)
         >>> findings = await analyzer.analyze("Tool description to analyze")
         >>> if not findings:

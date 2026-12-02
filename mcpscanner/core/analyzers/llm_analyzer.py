@@ -54,7 +54,7 @@ class LLMAnalyzer(BaseAnalyzer):
     Example:
         >>> from mcpscanner import Config
         >>> from mcpscanner.analyzers import LLMAnalyzer
-        >>> config = Config(llm_provider_api_key=<REDACTED>)
+        >>> config = Config(llm_provider_api_key="your_llm_provider_api_key")
         >>> analyzer = LLMAnalyzer(config)
         >>> findings = await analyzer.analyze("Tool description to analyze")
         >>> if not findings:
@@ -633,14 +633,16 @@ class LLMAnalyzer(BaseAnalyzer):
             }
             apply_model_constraints(self._model, request_params)
 
-            if self._api_key=<REDACTED>["api_key"] = self._api_key
+            if self._api_key:
+                request_params["api_key"] = self._api_key
             if self._base_url:
                 request_params["api_base"] = self._base_url
             if self._api_version:
                 request_params["api_version"] = self._api_version
             if self._aws_region:
                 request_params["aws_region_name"] = self._aws_region
-            if self._aws_session_token=<REDACTED>["aws_session_token"] = self._aws_session_token
+            if self._aws_session_token:
+                request_params["aws_session_token"] = self._aws_session_token
             if self._aws_profile_name:
                 request_params["aws_profile_name"] = self._aws_profile_name
 

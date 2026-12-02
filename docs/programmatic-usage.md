@@ -9,8 +9,8 @@ from mcpscanner.core.models import AnalyzerEnum
 async def main():
     # Create configuration with your API keys
     config = Config(
-        api_key=<REDACTED>,
-        llm_provider_api_key=<REDACTED>
+        api_key="your_cisco_api_key",
+        llm_provider_api_key="your_llm_api_key"
     )
 
     # Create scanner
@@ -71,8 +71,8 @@ from mcpscanner.core.models import AnalyzerEnum
 
 async def main():
     config = Config(
-        api_key=<REDACTED>,
-        llm_provider_api_key=<REDACTED>
+        api_key="your_cisco_api_key",
+        llm_provider_api_key="your_llm_api_key"
     )
 
     scanner = Scanner(config)
@@ -99,7 +99,7 @@ from mcpscanner import Config, Scanner
 from mcpscanner.core.models import AnalyzerEnum
 
 async def main():
-    config = Config(llm_provider_api_key=<REDACTED>)
+    config = Config(llm_provider_api_key="your_llm_api_key")
     scanner = Scanner(config)
 
     # Scan a specific prompt
@@ -135,7 +135,7 @@ from mcpscanner import Config, Scanner
 from mcpscanner.core.models import AnalyzerEnum
 
 async def main():
-    config = Config(llm_provider_api_key=<REDACTED>)
+    config = Config(llm_provider_api_key="your_llm_api_key")
     scanner = Scanner(config)
 
     # Scan a specific resource
@@ -171,7 +171,7 @@ from mcpscanner import Config, Scanner
 from mcpscanner.core.models import AnalyzerEnum
 
 async def main():
-    config = Config(llm_provider_api_key=<REDACTED>)
+    config = Config(llm_provider_api_key="your_llm_api_key")
     scanner = Scanner(config)
 
     # Scan server instructions
@@ -215,7 +215,7 @@ from mcpscanner.core.analyzers.virustotal_analyzer import VirusTotalAnalyzer
 
 # Create VirusTotal analyzer
 vt = VirusTotalAnalyzer(
-    api_key=<REDACTED>,
+    api_key="your_virustotal_api_key",
     enabled=True,
     upload_files=False,  # privacy-friendly: hash-only lookups
     max_files=10,
@@ -249,13 +249,13 @@ from mcpscanner.core.auth import Auth, AuthType
 from mcpscanner.core.models import AnalyzerEnum
 
 async def main():
-    config = Config(api_key=<REDACTED>)
+    config = Config(api_key="your_cisco_api_key")
     scanner = Scanner(config)
 
     # Create authentication configuration
     auth = Auth(
         auth_type=AuthType.BEARER,
-        bearer_token=<REDACTED>
+        bearer_token="your_bearer_token"
     )
 
     # Scan with authentication

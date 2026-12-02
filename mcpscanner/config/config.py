@@ -37,7 +37,7 @@ class Config:
 
     Example:
         >>> from mcpscanner.config import Config
-        >>> config = Config(api_key=<REDACTED>, endpoint_url="https://eu.api.inspect.aidefense.security.cisco.com/api/v1")
+        >>> config = Config(api_key="your_api_key", endpoint_url="https://eu.api.inspect.aidefense.security.cisco.com/api/v1")
     """
 
     def __init__(
@@ -98,7 +98,7 @@ class Config:
         """
         self._api_key = api_key
         self._endpoint_url = endpoint_url
-        self._llm_provider_api_key=<REDACTED>
+        self._llm_provider_api_key = llm_provider_api_key
         self._llm_model = llm_model or CONSTANTS.DEFAULT_LLM_MODEL
         self._llm_max_tokens = llm_max_tokens or CONSTANTS.DEFAULT_LLM_MAX_TOKENS
         self._llm_temperature = (
@@ -120,14 +120,14 @@ class Config:
             or os.getenv("AWS_DEFAULT_REGION")
             or CONSTANTS.DEFAULT_AWS_REGION
         )
-        self._aws_session_token=<REDACTED> or os.getenv("AWS_SESSION_TOKEN")
+        self._aws_session_token = aws_session_token or os.getenv("AWS_SESSION_TOKEN")
         self._aws_profile_name = aws_profile_name or os.getenv("AWS_PROFILE")
         self._aws_bearer_token_bedrock = aws_bearer_token_bedrock or os.getenv("AWS_BEARER_TOKEN_BEDROCK")
 
         self._llm_timeout = llm_timeout or CONSTANTS.DEFAULT_LLM_TIMEOUT
         self._stdio_timeout = stdio_timeout or CONSTANTS.DEFAULT_STDIO_TIMEOUT
         self._oauth_client_id = oauth_client_id
-        self._oauth_client_secret=<REDACTED>
+        self._oauth_client_secret = oauth_client_secret
         self._oauth_token_url = oauth_token_url
         self._oauth_scopes = oauth_scopes
 

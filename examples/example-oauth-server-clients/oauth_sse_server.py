@@ -170,7 +170,7 @@ async def oauth_token(request: Request):
     if not all([code, redirect_uri, client_id, client_secret]):
         raise HTTPException(status_code=400, detail="invalid_request")
 
-    access_token=<REDACTED>(code, client_id, client_secret, redirect_uri)
+    access_token = exchange_code(code, client_id, client_secret, redirect_uri)
     return {
         "access_token": access_token,
         "token_type": "bearer",

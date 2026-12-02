@@ -202,7 +202,7 @@ def create_default_scanner_factory() -> ScannerFactory:
             llm_provider_api_key=llm_api_key,
             llm_model=LLM_MODEL,
             aws_region_name=aws_region,
-            aws_session_token=<REDACTED>,
+            aws_session_token=aws_session_token,
             aws_profile_name=aws_profile,
         )
         return Scanner(config, rules_dir=rules_path)

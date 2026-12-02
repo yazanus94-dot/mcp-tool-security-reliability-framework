@@ -134,7 +134,7 @@ from mcpscanner.core.models import AnalyzerEnum
 
 ```bash
 Cisco AI Defense API (only required for API analyzer)
-export MCP_SCANNER_API_KEY=<REDACTED>
+export MCP_SCANNER_API_KEY="your_cisco_api_key"
 export MCP_SCANNER_ENDPOINT="https://us.api.inspect.aidefense.security.cisco.com/api/v1"
 # For other endpoints please visit https://developer.cisco.com/docs/ai-defense/getting-started/#base-url
 ```
@@ -150,12 +150,12 @@ export AWS_REGION="us-east-1"
 export MCP_SCANNER_LLM_MODEL="bedrock/anthropic.claude-sonnet-4-5-20250929-v2:0" # Any AWS Bedrock supported model
 
 # AWS Bedrock Claude with API key (Bearer token)
-export MCP_SCANNER_LLM_API_KEY=<REDACTED>..." # Generated via Amazon Bedrock -> API Keys
+export MCP_SCANNER_LLM_API_KEY="bedrock-api-key-..." # Generated via Amazon Bedrock -> API Keys
 export AWS_REGION="us-east-1"
 export MCP_SCANNER_LLM_MODEL="bedrock/us.anthropic.claude-sonnet-4-5-20250929-v2:0" # Any AWS Bedrock supported model
 
 # LLM Provider API Key (required for LLM analyzer)
-export MCP_SCANNER_LLM_API_KEY=<REDACTED>  # OpenAI
+export MCP_SCANNER_LLM_API_KEY="your_llm_api_key"  # OpenAI
 
 # LLM Model Configuration (optional - defaults provided)
 export MCP_SCANNER_LLM_MODEL="gpt-5.2"  # Any LiteLLM-supported model
@@ -178,7 +178,7 @@ The VirusTotal analyzer scans files and directories against VirusTotal's malware
 
 ```bash
 # VirusTotal API key (get one free at https://www.virustotal.com/)
-export VIRUSTOTAL_API_KEY=<REDACTED>
+export VIRUSTOTAL_API_KEY="your_virustotal_api_key"
 
 # Optional: explicitly disable VirusTotal scanning even when API key is present.
 # When not set, scanning is auto-enabled if VIRUSTOTAL_API_KEY is configured.
@@ -256,8 +256,8 @@ async def main():
 
     # Create configuration with your API keys
     config = Config(
-        api_key=<REDACTED>,
-        llm_provider_api_key=<REDACTED>
+        api_key="your_cisco_api_key",
+        llm_provider_api_key="your_llm_api_key"
     )
 
     # Create scanner
@@ -388,7 +388,7 @@ mcp-scanner --analyzers yara --format by_tool \
 ```bash
 # Single custom header
 mcp-scanner --analyzers yara remote --server-url https://your-mcp-server/mcp \
-  --header "X-API-Key=<REDACTED>
+  --header "X-API-Key: your-api-key"
 
 # Multiple custom headers (MCP Gateway dual-token authentication)
 mcp-scanner --analyzers yara remote --server-url https://gateway.example.com/mcp \

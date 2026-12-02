@@ -128,7 +128,7 @@ async def main():
     if not config.llm_provider_api_key:
         print("\n❌ Error: LLM configuration required for behavioral analysis")
         print("\nPlease set the following environment variables:")
-        print("  export MCP_SCANNER_LLM_API_KEY=<REDACTED>")
+        print("  export MCP_SCANNER_LLM_API_KEY='your_api_key'")
         print("  export MCP_SCANNER_LLM_MODEL='azure/gpt-4.1'  # or other model")
         print(
             "  export MCP_SCANNER_LLM_BASE_URL='https://your-endpoint.openai.azure.com/'"

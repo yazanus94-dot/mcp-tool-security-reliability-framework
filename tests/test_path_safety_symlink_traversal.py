@@ -71,7 +71,7 @@ def hostile_layout(tmp_path: Path) -> dict:
     outside = tmp_path / "outside"
     outside.mkdir()
     secret = outside / "secret.py"
-    secret.write_text("EXFIL_SECRET=<REDACTED>\n")
+    secret.write_text("EXFIL_SECRET = 'should-never-be-read'\n")
 
     scanroot = tmp_path / "scanroot"
     scanroot.mkdir()

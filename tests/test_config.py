@@ -46,7 +46,7 @@ class TestConfig:
 
     def test_config_initialization_with_api_key(self):
         """Test Config initialization with API key."""
-        config = Config(api_key=<REDACTED>)
+        config = Config(api_key="test_api_key")
         assert config.api_key == "test_api_key"
         assert (
             config.base_url
@@ -56,7 +56,7 @@ class TestConfig:
     def test_config_custom_endpoint(self):
         """Test Config with custom endpoint URL."""
         custom_endpoint = "https://custom.endpoint.com/api/v1"
-        config = Config(api_key=<REDACTED>, endpoint_url=custom_endpoint)
+        config = Config(api_key="test_api_key", endpoint_url=custom_endpoint)
         assert config.base_url == custom_endpoint
 
     def test_config_llm_parameters(self):
@@ -85,7 +85,7 @@ class TestConfig:
         """Test Config with OAuth parameters."""
         config = Config(
             oauth_client_id="client_id",
-            oauth_client_secret=<REDACTED>,
+            oauth_client_secret="client_secret",
             oauth_token_url="https://oauth.example.com/token",
             oauth_scopes=["read", "write"],
         )
@@ -112,7 +112,7 @@ class TestConfig:
 
     def test_get_api_url(self):
         """Test get_api_url method."""
-        config = Config(api_key=<REDACTED>)
+        config = Config(api_key="test_api_key")
         api_url = config.get_api_url("test_endpoint")
         assert (
             api_url
@@ -172,7 +172,7 @@ class TestConfig:
             llm_max_retries=2,
             stdio_timeout=120,
             oauth_client_id="oauth_id",
-            oauth_client_secret=<REDACTED>,
+            oauth_client_secret="oauth_secret",
             oauth_token_url="https://oauth.com/token",
             oauth_scopes=["scope1", "scope2"],
         )

@@ -83,7 +83,7 @@ class TestAlignmentLLMClientInitAuth:
 
     def test_bedrock_with_api_key_prefers_api_key(self):
         cfg = _bedrock_config(
-            llm_provider_api_key=<REDACTED>,
+            llm_provider_api_key="bedrock-api-key",
             aws_bearer_token_bedrock="bearer-should-be-ignored",
         )
         client = AlignmentLLMClient(cfg)
@@ -113,7 +113,7 @@ class TestAlignmentLLMClientInitAuth:
 
     def test_bedrock_session_and_profile_stored(self):
         cfg = _bedrock_config(
-            aws_session_token=<REDACTED>,
+            aws_session_token="STS-TOKEN-XYZ",
             aws_profile_name="prod-bedrock",
         )
         client = AlignmentLLMClient(cfg)
@@ -193,7 +193,7 @@ class TestAlignmentLLMClientRequestForwarding:
     @pytest.mark.asyncio
     async def test_bedrock_session_and_profile_forwarded(self):
         cfg = _bedrock_config(
-            aws_session_token=<REDACTED>,
+            aws_session_token="STS-TOKEN-XYZ",
             aws_profile_name="prod-bedrock",
         )
         client = AlignmentLLMClient(cfg)

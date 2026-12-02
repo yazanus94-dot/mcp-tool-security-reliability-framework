@@ -19,7 +19,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 import uvicorn
 
-EXPECTED_TOKEN=<REDACTED>
+EXPECTED_TOKEN = "test-bearer-token"
 
 # Create an MCP server instance
 mcp = MCPServer("Bearer-Protected streamable http Server")

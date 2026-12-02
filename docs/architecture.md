@@ -62,10 +62,10 @@ The `Config` class manages the API configuration:
 from mcpscanner import Config
 
 # Default endpoint (US production)
-config = Config(api_key=<REDACTED>)
+config = Config(api_key="your_api_key")
 
 # Custom endpoint
-config = Config(api_key=<REDACTED>, endpoint_url="https://eu.api.inspect.aidefense.security.cisco.com/api/v1")
+config = Config(api_key="your_api_key", endpoint_url="https://eu.api.inspect.aidefense.security.cisco.com/api/v1")
 ```
 
 ## Behavioral Code Analyzer: Advanced Architecture
@@ -183,7 +183,7 @@ The Behavioral Code Analyzer is the next-generation evolution of source code ana
 from mcpscanner.core.analyzers.behavioral.code_analyzer import BehavioralCodeAnalyzer
 from mcpscanner import Config
 
-config = Config(llm_provider_api_key=<REDACTED>, llm_model="gpt-4o-mini")
+config = Config(llm_provider_api_key="your-openai-key", llm_model="gpt-4o-mini")
 analyzer = BehavioralCodeAnalyzer(config)
 findings = await analyzer.analyze("./mcp-server/", context={"file_path": "./mcp-server/"})
 ```

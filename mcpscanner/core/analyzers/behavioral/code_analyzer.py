@@ -182,7 +182,7 @@ def _relative_parts(file_path: Path, root: Path) -> tuple[str, ...]:
     Skip/hidden heuristics must only consider directories *inside* the
     scanned tree. Using the absolute ``Path.parts`` would also inspect
     ancestors of ``root`` (e.g. a hidden ``TMPDIR`` such as
-    ``/Users/<USER>/.cache/T/...``) and wrongly drop every file. Falls back to
+    ``/Users/me/.cache/T/...``) and wrongly drop every file. Falls back to
     the absolute parts only if ``file_path`` is somehow not under ``root``.
     """
     try:

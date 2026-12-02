@@ -393,7 +393,7 @@ analyzer = ReadinessAnalyzer(enable_llm_judge=True)
 analyzer = ReadinessAnalyzer(
     enable_llm_judge=True,
     llm_model="gpt-4o",
-    llm_api_key=<REDACTED>
+    llm_api_key="your-api-key"
 )
 ```
 

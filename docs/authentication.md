@@ -14,8 +14,8 @@ from mcpscanner import Config, Scanner, Auth, AuthType
 
 # Create scanner with config (config OAuth settings are ignored unless explicitly used)
 config = Config(
-    api_key=<REDACTED>,
-    llm_provider_api_key=<REDACTED>
+    api_key="your_cisco_api_key",
+    llm_provider_api_key="your_llm_api_key"
 )
 scanner = Scanner(config)
 
@@ -31,7 +31,7 @@ results = await scanner.scan_remote_server_tools(
 # 2. Connect WITH explicit OAuth authentication
 auth = Auth.oauth(
     client_id="your_client_id",
-    client_secret=<REDACTED>,
+    client_secret="your_client_secret",
     scopes=["user", "read:tools"]
 )
 
@@ -64,7 +64,7 @@ from mcpscanner import Auth, AuthType, InMemoryTokenStorage
 # Create OAuth authentication
 auth = Auth.oauth(
     client_id="your_oauth_client_id",
-    client_secret=<REDACTED>,
+    client_secret="your_oauth_client_secret",
     scopes=["user", "read:tools", "read:resources"],
     storage=InMemoryTokenStorage(),  # Optional: custom token storage
 )

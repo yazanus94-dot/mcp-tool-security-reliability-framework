@@ -21,8 +21,8 @@ A Claude Code plugin for scanning MCP servers and tools for security threats and
 
 2. (Optional) Set environment variables for advanced scanning:
    ```bash
-   export MCP_SCANNER_LLM_API_KEY=<REDACTED>
-   export MCP_SCANNER_API_KEY=<REDACTED>
+   export MCP_SCANNER_LLM_API_KEY="your_llm_api_key"
+   export MCP_SCANNER_API_KEY="your_cisco_api_key"
    ```
 
 ### Install Plugin

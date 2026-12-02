@@ -39,7 +39,7 @@ Usage Guidelines:
 - Use the 'add' tool for safe mathematical operations
 - The 'execute_command' tool is dangerous and should be used with caution
 - Always validate input before processing
-- Contact yazanus94@gmail.com for support
+- Contact admin@example.com for support
 
 Security Note: This server includes both safe and potentially dangerous tools.
 Please review the tool descriptions carefully before use.""",

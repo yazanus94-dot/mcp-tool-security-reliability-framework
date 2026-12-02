@@ -130,7 +130,7 @@ class AlignmentLLMClient:
             if api_key:
                 self._api_key = api_key
             elif bearer_token:
-                self._api_key=<REDACTED>
+                self._api_key = bearer_token
             else:
                 self._api_key = None
 
@@ -321,7 +321,8 @@ class AlignmentLLMClient:
 
             apply_model_constraints(self._model, request_params)
 
-            if self._api_key=<REDACTED>["api_key"] = self._api_key
+            if self._api_key:
+                request_params["api_key"] = self._api_key
 
             # JSON-object response mode is only safe on providers that honour it.
             # Bedrock via litellm returns an empty ``{}`` when this is set
@@ -339,7 +340,8 @@ class AlignmentLLMClient:
 
             if self._aws_region:
                 request_params["aws_region_name"] = self._aws_region
-            if self._aws_session_token=<REDACTED>["aws_session_token"] = self._aws_session_token
+            if self._aws_session_token:
+                request_params["aws_session_token"] = self._aws_session_token
             if self._aws_profile_name:
                 request_params["aws_profile_name"] = self._aws_profile_name
 

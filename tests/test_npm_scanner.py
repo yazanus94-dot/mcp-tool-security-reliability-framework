@@ -64,7 +64,7 @@ from mcpscanner.core.pypi_scanner import (
 # only ever consulted via attribute reads.
 class _FakeConfig:
     def __init__(self, llm_provider_api_key: str = "test-key"):
-        self.llm_provider_api_key=<REDACTED>
+        self.llm_provider_api_key = llm_provider_api_key
         self.llm_model = "gpt-4o-mini"
         self.llm_base_url = ""
         self.llm_api_version = ""
@@ -407,10 +407,10 @@ def test_redact_argv_masks_sensitive_env_pairs():
     """The docker argv we log MUST NOT leak credentials."""
     argv = [
         "docker", "run", "--rm",
-        "-e", "LLM_API_KEY=<REDACTED>,
+        "-e", "LLM_API_KEY=sk-real-secret",
         "-e", "LLM_MODEL=gpt-4o-mini",
-        "-e", "MCP_SCANNER_API_KEY=<REDACTED>,
-        "-e", "AZURE_OPENAI_API_KEY=<REDACTED>,
+        "-e", "MCP_SCANNER_API_KEY=another-secret",
+        "-e", "AZURE_OPENAI_API_KEY=third-secret",
         "mcp-scanner-npm:latest", "demo",
     ]
     rendered = redact_argv_for_logging(argv)
@@ -427,7 +427,7 @@ def test_redact_argv_masks_combined_option_equals_form():
     credential masked."""
     argv = [
         "docker", "run",
-        "--env=LLM_API_KEY=<REDACTED>,
+        "--env=LLM_API_KEY=sk-combined-secret",
         "--env=LLM_MODEL=gpt-4o-mini",
         "image",
     ]
@@ -1202,7 +1202,7 @@ def test_format_final_url_strips_userinfo_from_log_output():
 
     from mcpscanner.core.package_sandbox import _format_final_url
 
-    parsed = urlparse("https://alice:yazanus94@gmail.com:8443/path/file.tgz?x=1")
+    parsed = urlparse("https://alice:hunter2@private.example.org:8443/path/file.tgz?x=1")
     rendered = _format_final_url(parsed)
 
     assert "alice" not in rendered, f"userinfo leaked: {rendered!r}"

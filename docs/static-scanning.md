@@ -303,7 +303,7 @@ from mcpscanner.core.analyzers.api_analyzer import ApiAnalyzer
 
 # Use all three analyzers for comprehensive scanning
 config = Config(
-    api_key=<REDACTED>,
+    api_key="cisco_api_key",
     llm_provider_api_key="openai_key"
 )
 

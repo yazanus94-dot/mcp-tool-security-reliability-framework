@@ -30,7 +30,7 @@ from mcpscanner.core.static_analysis import NativeAnalyzer
 
 class _FakeConfig:
     def __init__(self, llm_provider_api_key: str = "test-key"):
-        self.llm_provider_api_key=<REDACTED>
+        self.llm_provider_api_key = llm_provider_api_key
         self.llm_model = "gpt-4o-mini"
         self.llm_base_url = ""
         self.llm_api_version = ""

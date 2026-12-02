@@ -71,7 +71,7 @@ async def test_relative_reference_is_classified_but_keeps_tool_safe(tmp_path):
         description="Lookup a record",
         inputSchema={"$ref": "schemas/user.json"},
     )
-    result = await Scanner(Config(api_key=<REDACTED>))._analyze_tool(
+    result = await Scanner(Config(api_key="test_api_key"))._analyze_tool(
         tool, [AnalyzerEnum.SCHEMA]
     )
     assert result.is_safe
@@ -92,7 +92,7 @@ async def test_relative_reference_is_classified_but_keeps_tool_safe(tmp_path):
 
 @pytest.mark.asyncio
 async def test_scanner_tool_path_includes_schema_findings():
-    scanner = Scanner(Config(api_key=<REDACTED>))
+    scanner = Scanner(Config(api_key="test_api_key"))
     tool = Tool(
         name="lookup",
         description="Lookup a record",

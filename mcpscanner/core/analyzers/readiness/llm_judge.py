@@ -255,7 +255,8 @@ class ReadinessLLMJudge:
         }
 
         # Add API key if available
-        if self.api_key=<REDACTED>["api_key"] = self.api_key
+        if self.api_key:
+            request_params["api_key"] = self.api_key
 
         # Add base URL if configured
         if self.api_base:

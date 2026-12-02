@@ -13,7 +13,7 @@ from mcpscanner.core.models import AnalyzerEnum
 
 @pytest.fixture
 def config():
-    return Config(api_key=<REDACTED>)
+    return Config(api_key="test_api_key")
 
 
 def test_extract_resource_read_result_text_and_mime():

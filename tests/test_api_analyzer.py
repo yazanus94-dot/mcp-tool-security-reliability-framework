@@ -34,7 +34,7 @@ class TestApiAnalyzer:
     def config(self):
         """Provide test configuration."""
         return Config(
-            api_key=<REDACTED>, endpoint_url="https://test.api.com/api/v1"
+            api_key="test_api_key", endpoint_url="https://test.api.com/api/v1"
         )
 
     @pytest.fixture

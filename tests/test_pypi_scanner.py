@@ -316,7 +316,7 @@ class TestConfiguration:
         assert "-e" in call_args
         env_idx = [i for i, a in enumerate(call_args) if a == "-e"]
         env_values = [call_args[i + 1] for i in env_idx]
-        assert any("LLM_API_KEY=<REDACTED> in v for v in env_values)
+        assert any("LLM_API_KEY=test-key-123" in v for v in env_values)
         assert any("LLM_MODEL=gpt-4o" in v for v in env_values)
 
     @patch.object(PyPIPackageScanner, "build_image")
@@ -504,7 +504,7 @@ class _FakeConfig:
     """Minimal config stand-in for behavioural analyzer construction."""
 
     def __init__(self, llm_provider_api_key: str = "test-key"):
-        self.llm_provider_api_key=<REDACTED>
+        self.llm_provider_api_key = llm_provider_api_key
         self.llm_model = "gpt-4o-mini"
         self.llm_base_url = ""
         self.llm_api_version = ""

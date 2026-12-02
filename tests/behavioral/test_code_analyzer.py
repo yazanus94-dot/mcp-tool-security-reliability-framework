@@ -54,7 +54,7 @@ class TestBehavioralCodeAnalyzerBasics:
 
     def test_analyzer_initialization_with_valid_config(self):
         """Test analyzer initialization with valid config."""
-        config = Config(llm_provider_api_key=<REDACTED>, llm_model="gpt-4")
+        config = Config(llm_provider_api_key="test-key-123", llm_model="gpt-4")
 
         analyzer = BehavioralCodeAnalyzer(config)
         assert analyzer is not None

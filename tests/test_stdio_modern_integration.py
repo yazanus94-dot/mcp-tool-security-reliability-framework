@@ -28,7 +28,7 @@ LEGACY_INVALID_PARAMS_FIXTURE = (
 
 @pytest.fixture
 def config():
-    return Config(api_key=<REDACTED>)
+    return Config(api_key="test_api_key")
 
 
 pytestmark = pytest.mark.skipif(

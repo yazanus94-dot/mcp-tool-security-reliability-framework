@@ -16,7 +16,7 @@ from mcpscanner.core.models import AnalyzerEnum
 
 @pytest.fixture
 def config():
-    return Config(api_key=<REDACTED>)
+    return Config(api_key="test_api_key")
 
 
 @pytest.mark.parametrize(
@@ -68,13 +68,13 @@ async def test_analyze_prompt_passes_messages_to_llm(config):
     await scanner._analyze_prompt(
         prompt,
         [AnalyzerEnum.LLM],
-        prompt_messages_text="email yazanus94@gmail.com",
+        prompt_messages_text="email john@example.com",
     )
 
     assert captured
     content, context = captured[0]
     assert "metadata only" in content
-    assert "email yazanus94@gmail.com" in content
+    assert "email john@example.com" in content
     assert "Messages:" in content
     assert context["prompt_name"] == "pii_test_prompt"
 

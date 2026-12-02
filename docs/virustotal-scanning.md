@@ -18,7 +18,7 @@ The VirusTotal analyzer scans files and directories against [VirusTotal's](https
 
 ```bash
 # VirusTotal API key (get one free at https://www.virustotal.com/)
-export VIRUSTOTAL_API_KEY=<REDACTED>
+export VIRUSTOTAL_API_KEY="your_virustotal_api_key"
 ```
 
 ### Optional
@@ -72,7 +72,7 @@ from mcpscanner.core.analyzers.virustotal_analyzer import VirusTotalAnalyzer
 
 # Create analyzer
 vt = VirusTotalAnalyzer(
-    api_key=<REDACTED>,
+    api_key="your_api_key",
     enabled=True,
     upload_files=False,
     max_files=10,

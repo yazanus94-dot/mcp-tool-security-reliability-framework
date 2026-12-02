@@ -38,7 +38,7 @@ async def demo_different_models():
     if not llm_api_key:
         print("❌ LLM_PROVIDER_API_KEY environment variable not set")
         print(
-            "   Set your LLM provider API key: export LLM_PROVIDER_API_KEY=<REDACTED>"
+            "   Set your LLM provider API key: export LLM_PROVIDER_API_KEY='your-key-here'"
         )
         return
 

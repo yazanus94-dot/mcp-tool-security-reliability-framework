@@ -1005,7 +1005,7 @@ def count_source_files(
         # Evaluate skip/hidden rules against the path *relative* to
         # ``source_root`` only. Using the absolute ``path.parts`` would
         # also inspect ancestor directories (e.g. a ``TMPDIR`` like
-        # ``/Users/<USER>/.cache/T/...``) and wrongly drop every file when an
+        # ``/Users/me/.cache/T/...``) and wrongly drop every file when an
         # ancestor happens to be hidden or named like a skip dir.
         try:
             rel_parts = path.relative_to(source_root).parts

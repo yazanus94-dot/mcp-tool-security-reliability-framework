@@ -732,7 +732,7 @@ def test_python_lazy_extraction_skips_helpers_dataflow() -> None:
         "from fastmcp import FastMCP\n"
         'mcp = FastMCP("demo")\n'
         + helpers
-        + '\yazanus94@gmail.com()\n'
+        + '\n@mcp.tool()\n'
         + "def real_tool(a: int, b: int) -> int:\n"
         + "    return a + b\n"
     )

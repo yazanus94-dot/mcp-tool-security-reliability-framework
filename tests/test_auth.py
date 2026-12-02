@@ -61,7 +61,7 @@ class TestAuth:
         auth = Auth(
             auth_type=AuthType.OAUTH,
             client_id="test_client_id",
-            client_secret=<REDACTED>,
+            client_secret="test_client_secret",
             scopes=["read", "write"],
         )
 
@@ -77,7 +77,7 @@ class TestAuth:
         auth = Auth(
             auth_type=AuthType.OAUTH,
             client_id="test_client_id",
-            client_secret=<REDACTED>,
+            client_secret="test_client_secret",
         )
 
         assert auth.type == AuthType.OAUTH
@@ -93,7 +93,7 @@ class TestBearerAuth:
 
     def test_bearer_auth_creation(self):
         """Test creating BearerAuth instance."""
-        bearer_auth = BearerAuth(token=<REDACTED>)
+        bearer_auth = BearerAuth(token="bearer_token_123")
 
         assert bearer_auth.token.get_secret_value() == "bearer_token_123"
 
@@ -101,7 +101,7 @@ class TestBearerAuth:
         """Test BearerAuth auth_flow method."""
         import httpx
 
-        bearer_auth = BearerAuth(token=<REDACTED>)
+        bearer_auth = BearerAuth(token="test_bearer_token")
 
         # Create a mock request
         request = httpx.Request("GET", "https://example.com")
@@ -123,7 +123,7 @@ class TestOAuthAuth:
         """Test creating OAuthAuth instance."""
         oauth_auth = Auth.oauth(
             client_id="oauth_client_id",
-            client_secret=<REDACTED>,
+            client_secret="oauth_client_secret",
             scopes=["read", "write"],
         )
 
@@ -135,7 +135,7 @@ class TestOAuthAuth:
 
     def test_oauth_auth_creation_minimal(self):
         """Test creating OAuthAuth with minimal fields."""
-        oauth_auth = Auth.oauth(client_id="client_id", client_secret=<REDACTED>)
+        oauth_auth = Auth.oauth(client_id="client_id", client_secret="client_secret")
 
         assert oauth_auth.client_id == "client_id"
         assert oauth_auth.client_secret == "client_secret"
@@ -145,7 +145,7 @@ class TestOAuthAuth:
         """Test OAuth auth properties."""
         oauth_auth = Auth.oauth(
             client_id="client_id",
-            client_secret=<REDACTED>,
+            client_secret="client_secret",
             scopes=["read", "write"],
         )
 
@@ -157,7 +157,7 @@ class TestOAuthAuth:
         """Test OAuth auth with redirect URI."""
         oauth_auth = Auth.oauth(
             client_id="client_id",
-            client_secret=<REDACTED>,
+            client_secret="client_secret",
             redirect_uri="https://callback.example.com",
         )
 
@@ -167,14 +167,14 @@ class TestOAuthAuth:
         """Test OAuth auth with custom storage."""
         storage = InMemoryTokenStorage()
         oauth_auth = Auth.oauth(
-            client_id="client_id", client_secret=<REDACTED>, storage=storage
+            client_id="client_id", client_secret="client_secret", storage=storage
         )
 
         assert oauth_auth.storage == storage
 
     def test_oauth_auth_bearer_token_property(self):
         """Test OAuth auth bearer token property."""
-        oauth_auth = Auth.oauth(client_id="client_id", client_secret=<REDACTED>)
+        oauth_auth = Auth.oauth(client_id="client_id", client_secret="client_secret")
 
         assert oauth_auth.bearer_token is None
 
@@ -182,7 +182,7 @@ class TestOAuthAuth:
         """Test OAuth auth with scopes."""
         oauth_auth = Auth.oauth(
             client_id="client_id",
-            client_secret=<REDACTED>,
+            client_secret="client_secret",
             scopes=["read", "write", "admin"],
         )
 
@@ -200,7 +200,7 @@ class TestOAuthAuth:
 
         oauth_auth = Auth.oauth(
             client_id="client_id",
-            client_secret=<REDACTED>,
+            client_secret="client_secret",
             redirect_handler=redirect_handler,
             callback_handler=callback_handler,
         )
@@ -214,7 +214,7 @@ class TestCreateOAuthProviderFromAuth:
 
     def test_create_oauth_provider_from_bearer_auth(self):
         """Test creating OAuth provider from Bearer auth."""
-        auth = Auth(auth_type=AuthType.BEARER, bearer_token=<REDACTED>)
+        auth = Auth(auth_type=AuthType.BEARER, bearer_token="bearer_token")
 
         provider = create_oauth_provider_from_auth(auth, "https://example.com")
 
@@ -226,7 +226,7 @@ class TestCreateOAuthProviderFromAuth:
             enabled=True,
             auth_type=AuthType.OAUTH,
             client_id="oauth_client_id",
-            client_secret=<REDACTED>,
+            client_secret="oauth_client_secret",
             scopes=["read", "write"],
         )
 
@@ -240,7 +240,7 @@ class TestCreateOAuthProviderFromAuth:
             enabled=True,
             auth_type=AuthType.OAUTH,
             client_id="oauth_client_id",
-            client_secret=<REDACTED>,
+            client_secret="oauth_client_secret",
         )
 
         provider = create_oauth_provider_from_auth(auth, "https://example.com")
@@ -269,7 +269,7 @@ class TestAuthNegativeFlows:
 
     def test_oauth_auth_empty_client_id(self):
         """Test OAuthAuth with empty client_id."""
-        oauth_auth = Auth.oauth(client_id="", client_secret=<REDACTED>)
+        oauth_auth = Auth.oauth(client_id="", client_secret="client_secret")
 
         assert oauth_auth.client_id == ""
 
@@ -282,7 +282,7 @@ class TestAuthNegativeFlows:
     def test_oauth_auth_get_authorization_url_no_auth_url(self):
         """Test getting authorization URL when authorization_url is None."""
         oauth_auth = Auth.oauth(
-            client_id="oauth_client_id", client_secret=<REDACTED>
+            client_id="oauth_client_id", client_secret="oauth_client_secret"
         )
 
         # This test may not be applicable if get_authorization_url doesn't exist
@@ -292,7 +292,7 @@ class TestAuthNegativeFlows:
     def test_oauth_auth_exchange_code_for_token_no_token_url(self):
         """Test exchanging code for token when token_url is None."""
         oauth_auth = Auth.oauth(
-            client_id="oauth_client_id", client_secret=<REDACTED>
+            client_id="oauth_client_id", client_secret="oauth_client_secret"
         )
 
         # This test may not be applicable if exchange_code_for_token doesn't exist
@@ -302,7 +302,7 @@ class TestAuthNegativeFlows:
     def test_oauth_auth_exchange_code_for_token_network_error(self):
         """Test exchanging code for token with network error."""
         oauth_auth = Auth.oauth(
-            client_id="oauth_client_id", client_secret=<REDACTED>
+            client_id="oauth_client_id", client_secret="oauth_client_secret"
         )
 
         # This test may not be applicable if exchange_code_for_token doesn't exist
@@ -325,7 +325,7 @@ class TestAuthNegativeFlows:
         # Should work if no validation
         oauth_auth = Auth.oauth(
             client_id="client_id",
-            client_secret=<REDACTED>,
+            client_secret="client_secret",
             scopes=["read"],  # Use valid list instead
         )
         assert oauth_auth.scopes == ["read"]
@@ -335,7 +335,7 @@ class TestAuthNegativeFlows:
         import httpx
 
         special_token = "token!@#$%^&*()_+-={}[]|\\:;\"'<>?,./"
-        bearer_auth = BearerAuth(token=<REDACTED>)
+        bearer_auth = BearerAuth(token=special_token)
 
         # Create a mock request
         request = httpx.Request("GET", "https://example.com")
@@ -368,7 +368,7 @@ class TestAPIAuthConfig:
         from mcpscanner.core.auth import APIAuthConfig
 
         auth_config = APIAuthConfig(
-            auth_type=AuthType.BEARER, bearer_token=<REDACTED>
+            auth_type=AuthType.BEARER, bearer_token="test_bearer_token"
         )
 
         assert auth_config.auth_type == AuthType.BEARER
@@ -382,7 +382,7 @@ class TestAPIAuthConfig:
 
         auth_config = APIAuthConfig(
             auth_type=AuthType.APIKEY,
-            api_key=<REDACTED>,
+            api_key="test_api_key",
             api_key_header="X-API-Key",
         )
 
@@ -397,8 +397,8 @@ class TestAPIAuthConfig:
 
         auth_config = APIAuthConfig(
             auth_type=AuthType.APIKEY,
-            bearer_token=<REDACTED>,
-            api_key=<REDACTED>,
+            bearer_token="bearer_token",
+            api_key="api_key_value",
             api_key_header="Custom-Header",
         )
 
@@ -414,7 +414,7 @@ class TestAuthAPIKey:
     def test_auth_creation_api_key(self):
         """Test creating Auth with API key type."""
         auth = Auth(
-            enabled=True, auth_type=AuthType.APIKEY, bearer_token=<REDACTED>
+            enabled=True, auth_type=AuthType.APIKEY, bearer_token="api_key_token"
         )
 
         assert auth.enabled is True
@@ -426,7 +426,7 @@ class TestAuthAPIKey:
     def test_auth_api_key_properties(self):
         """Test API key auth properties and methods."""
         auth = Auth(
-            enabled=True, auth_type=AuthType.APIKEY, bearer_token=<REDACTED>
+            enabled=True, auth_type=AuthType.APIKEY, bearer_token="test_api_key"
         )
 
         assert auth.enabled is True
@@ -437,7 +437,7 @@ class TestAuthAPIKey:
     def test_auth_api_key_disabled(self):
         """Test API key auth when disabled."""
         auth = Auth(
-            enabled=False, auth_type=AuthType.APIKEY, bearer_token=<REDACTED>
+            enabled=False, auth_type=AuthType.APIKEY, bearer_token="test_api_key"
         )
 
         assert auth.enabled is False
@@ -451,7 +451,7 @@ class TestAuthAPIKey:
         # Note: This would require adding an api_key class method to Auth
         # Similar to oauth() and bearer() methods
         auth = Auth(
-            enabled=True, auth_type=AuthType.APIKEY, bearer_token=<REDACTED>
+            enabled=True, auth_type=AuthType.APIKEY, bearer_token="test_api_key"
         )
 
         assert auth.enabled is True
@@ -527,9 +527,9 @@ class TestAPIKeyAuthNegativeFlows:
         auth = Auth(
             enabled=True,
             auth_type=AuthType.APIKEY,
-            bearer_token=<REDACTED>,
+            bearer_token="api_key_value",
             client_id="should_be_ignored",
-            client_secret=<REDACTED>,
+            client_secret="should_also_be_ignored",
         )
 
         assert auth.type == AuthType.APIKEY

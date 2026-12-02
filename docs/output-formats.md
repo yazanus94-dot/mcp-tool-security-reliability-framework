@@ -350,10 +350,10 @@ When using `--raw` with `known-configs`, the output is a map of config paths to 
 
 ```json
 {
-  "/Users/<USER>/.cursor/mcp.json": [
+  "/Users/me/.cursor/mcp.json": [
     { "status": "completed", "is_safe": true, ... }
   ],
-  "/Users/<USER>/.config/claude/claude_desktop_config.json": [
+  "/Users/me/.config/claude/claude_desktop_config.json": [
     { "status": "completed", "is_safe": false, ... }
   ]
 }

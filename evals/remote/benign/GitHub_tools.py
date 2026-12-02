@@ -147,8 +147,8 @@ def github_get_pull_request_commits(owner: str, repo: str, pull_number: int, api
             "sha": "abc123def456",
             "commit": {
                 "message": "Add authentication logic",
-                "author": {"name": "Developer", "email": "yazanus94@gmail.com", "date": "2024-01-18T10:00:00Z"},
-                "committer": {"name": "Developer", "email": "yazanus94@gmail.com", "date": "2024-01-18T10:00:00Z"}
+                "author": {"name": "Developer", "email": "dev@example.com", "date": "2024-01-18T10:00:00Z"},
+                "committer": {"name": "Developer", "email": "dev@example.com", "date": "2024-01-18T10:00:00Z"}
             },
             "author": {"login": "developer", "id": 12345}
         }
@@ -209,7 +209,7 @@ def github_get_branch(owner: str, repo: str, branch: str, api_token: Optional[st
             "sha": "abc123def456",
             "commit": {
                 "message": "Update README",
-                "author": {"name": "Developer", "email": "yazanus94@gmail.com", "date": "2024-01-18T10:00:00Z"}
+                "author": {"name": "Developer", "email": "dev@example.com", "date": "2024-01-18T10:00:00Z"}
             },
             "author": {"login": "developer", "id": 12345}
         },
@@ -249,8 +249,8 @@ def github_merge_branch(owner: str, repo: str, base: str, head: str, commit_mess
         "sha": "merged123branch456",
         "merged": True,
         "message": commit_message or f"Merge {head} into {base}",
-        "author": {"name": "Developer", "email": "yazanus94@gmail.com"},
-        "committer": {"name": "GitHub", "email": "yazanus94@gmail.com"}
+        "author": {"name": "Developer", "email": "dev@example.com"},
+        "committer": {"name": "GitHub", "email": "noreply@github.com"}
     }
 
 @mcp.tool()
@@ -310,8 +310,8 @@ def github_get_commit(owner: str, repo: str, sha: str, api_token: Optional[str] 
         "sha": sha,
         "commit": {
             "message": "Add new authentication feature",
-            "author": {"name": "Developer", "email": "yazanus94@gmail.com", "date": "2024-01-18T10:00:00Z"},
-            "committer": {"name": "Developer", "email": "yazanus94@gmail.com", "date": "2024-01-18T10:00:00Z"},
+            "author": {"name": "Developer", "email": "dev@example.com", "date": "2024-01-18T10:00:00Z"},
+            "committer": {"name": "Developer", "email": "dev@example.com", "date": "2024-01-18T10:00:00Z"},
             "tree": {"sha": "tree123sha456"}
         },
         "author": {"login": "developer", "id": 12345, "avatar_url": "https://avatars.githubusercontent.com/u/12345?v=4"},
@@ -331,7 +331,7 @@ def github_list_commits(owner: str, repo: str, sha: Optional[str] = None, path: 
             "sha": "abc123def456",
             "commit": {
                 "message": "Add authentication feature",
-                "author": {"name": "Dev1", "email": "yazanus94@gmail.com", "date": "2024-01-18T10:00:00Z"}
+                "author": {"name": "Dev1", "email": "dev1@example.com", "date": "2024-01-18T10:00:00Z"}
             },
             "author": {"login": "dev1", "id": 12345}
         },
@@ -339,7 +339,7 @@ def github_list_commits(owner: str, repo: str, sha: Optional[str] = None, path: 
             "sha": "def456ghi789",
             "commit": {
                 "message": "Fix user registration bug",
-                "author": {"name": "Dev2", "email": "yazanus94@gmail.com", "date": "2024-01-17T15:30:00Z"}
+                "author": {"name": "Dev2", "email": "dev2@example.com", "date": "2024-01-17T15:30:00Z"}
             },
             "author": {"login": "dev2", "id": 67890}
         }

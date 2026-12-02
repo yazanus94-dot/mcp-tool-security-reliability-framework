@@ -8,7 +8,7 @@ The API server uses a `.env` file for configuration. Create a `.env` file in you
 
 ```
 # Cisco AI Defense API Key (required)
-MCP_SCANNER_API_KEY=<REDACTED>
+MCP_SCANNER_API_KEY=your_api_key_here
 
 # API Endpoint URL - defaults to US production if not specified
 MCP_SCANNER_ENDPOINT="https://us.api.inspect.aidefense.security.cisco.com/api/v1"

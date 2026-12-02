@@ -42,11 +42,11 @@ export AWS_REGION="us-east-1"
 export MCP_SCANNER_LLM_MODEL="bedrock/anthropic.claude-sonnet-4-5-20250929-v2:0"
 
 # OpenAI
-export MCP_SCANNER_LLM_API_KEY=<REDACTED>
+export MCP_SCANNER_LLM_API_KEY="sk-your-openai-api-key"
 export MCP_SCANNER_LLM_MODEL="gpt-4o"
 
 # Azure OpenAI
-export MCP_SCANNER_LLM_API_KEY=<REDACTED>
+export MCP_SCANNER_LLM_API_KEY="your-azure-api-key"
 export MCP_SCANNER_LLM_BASE_URL="https://your-resource.openai.azure.com/"
 export MCP_SCANNER_LLM_API_VERSION="2024-02-15-preview"
 export MCP_SCANNER_LLM_MODEL="azure/gpt-4.1"
@@ -286,7 +286,7 @@ from mcpscanner.core.analyzers.behavioral import BehavioralCodeAnalyzer
 
 # Configure LLM
 config = Config(
-    llm_provider_api_key=<REDACTED>,
+    llm_provider_api_key="your-api-key",
     llm_model="gpt-4o",
     llm_temperature=0.1,
 )

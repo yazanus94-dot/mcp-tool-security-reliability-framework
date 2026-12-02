@@ -56,7 +56,7 @@ class MCPTool(BaseModel):
 @pytest.fixture
 def config():
     """Provides a test configuration."""
-    return Config(api_key=<REDACTED>)
+    return Config(api_key="test_api_key")
 
 
 @pytest.fixture

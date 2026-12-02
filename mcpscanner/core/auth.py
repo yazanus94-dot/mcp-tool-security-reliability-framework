@@ -102,13 +102,13 @@ class Auth:
         self.enabled = enabled
         self.type = auth_type
         self.client_id = client_id
-        self.client_secret=<REDACTED>
+        self.client_secret = client_secret
         self.scopes = scopes or []
         self.redirect_uri = redirect_uri
         self.storage = storage
         self.redirect_handler = redirect_handler
         self.callback_handler = callback_handler
-        self.bearer_token=<REDACTED>
+        self.bearer_token = bearer_token
         self.api_key = api_key
         self.api_key_header = api_key_header
         self.custom_headers = custom_headers or {}
@@ -162,7 +162,7 @@ class Auth:
             enabled=True,
             auth_type=AuthType.OAUTH,
             client_id=client_id,
-            client_secret=<REDACTED>,
+            client_secret=client_secret,
             scopes=scopes,
             redirect_uri=redirect_uri,
             storage=storage,
@@ -186,7 +186,7 @@ class Auth:
         return cls(
             enabled=True,
             auth_type=AuthType.BEARER,
-            bearer_token=<REDACTED>,
+            bearer_token=bearer_token,
         )
 
     def is_apikey(self) -> bool:
@@ -469,7 +469,7 @@ def create_bearer_auth(bearer_token: str) -> Auth:
     Returns:
         Auth: Bearer authentication instance.
     """
-    return Auth(enabled=True, auth_type=AuthType.BEARER, bearer_token=<REDACTED>)
+    return Auth(enabled=True, auth_type=AuthType.BEARER, bearer_token=bearer_token)
 
 
 class BearerAuth(httpx.Auth):

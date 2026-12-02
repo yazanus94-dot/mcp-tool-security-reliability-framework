@@ -28,7 +28,7 @@ All LLM providers are configured through the `Config` class with these key param
 from mcpscanner import Config
 
 config = Config(
-    llm_provider_api_key=<REDACTED>,      # Required: API key for the provider
+    llm_provider_api_key="your_api_key",      # Required: API key for the provider
     llm_model="model_name",                   # Required: Model identifier
     llm_base_url="https://api.provider.com",  # Optional: Custom API endpoint
     llm_api_version="2023-12-01-preview",     # Optional: API version
@@ -44,7 +44,7 @@ config = Config(
 You can also configure LLM settings using environment variables:
 
 ```bash
-export MCP_SCANNER_LLM_API_KEY=<REDACTED>
+export MCP_SCANNER_LLM_API_KEY="your_api_key"
 export MCP_SCANNER_LLM_MODEL="gpt-4"
 export MCP_SCANNER_LLM_BASE_URL="https://api.openai.com/v1"
 export MCP_SCANNER_LLM_API_VERSION="2023-12-01-preview"
@@ -64,7 +64,7 @@ export MCP_SCANNER_MAX_FUNCTION_SIZE_BYTES="51200"  # Max function size (50 KiB)
 
 ```python
 config = Config(
-    llm_provider_api_key=<REDACTED>,
+    llm_provider_api_key="sk-your-openai-api-key",
     llm_model="gpt-4",  # or "gpt-3.5-turbo", "gpt-4-turbo"
     llm_temperature=0.1,
     llm_max_tokens=1000,
@@ -73,7 +73,7 @@ config = Config(
 
 **Environment setup:**
 ```bash
-export MCP_SCANNER_LLM_API_KEY=<REDACTED>
+export MCP_SCANNER_LLM_API_KEY="sk-your-openai-api-key"
 export MCP_SCANNER_LLM_MODEL="gpt-4"
 ```
 
@@ -83,7 +83,7 @@ Azure OpenAI requires additional configuration parameters:
 
 ```python
 config = Config(
-    llm_provider_api_key=<REDACTED>,
+    llm_provider_api_key="your-azure-api-key",
     llm_model="azure/gpt-4",  # Note the "azure/" prefix
     llm_base_url="https://your-resource.openai.azure.com/",
     llm_api_version="2024-02-01",  # Azure API version
@@ -94,7 +94,7 @@ config = Config(
 
 **Environment setup:**
 ```bash
-export MCP_SCANNER_LLM_API_KEY=<REDACTED>
+export MCP_SCANNER_LLM_API_KEY="your-azure-api-key"
 export MCP_SCANNER_LLM_MODEL="azure/gpt-4"
 export MCP_SCANNER_LLM_BASE_URL="https://your-resource.openai.azure.com/"
 export MCP_SCANNER_LLM_API_VERSION="2024-02-01"
@@ -106,7 +106,7 @@ export MCP_SCANNER_LLM_API_VERSION="2024-02-01"
 
 ```python
 config = Config(
-    llm_provider_api_key=<REDACTED>,
+    llm_provider_api_key="your-anthropic-api-key",
     llm_model="claude-3-opus-20240229",  # or "claude-3-sonnet-20240229"
     llm_temperature=0.1,
     llm_max_tokens=1000,
@@ -115,7 +115,7 @@ config = Config(
 
 **Environment setup:**
 ```bash
-export MCP_SCANNER_LLM_API_KEY=<REDACTED>
+export MCP_SCANNER_LLM_API_KEY="your-anthropic-api-key"
 export MCP_SCANNER_LLM_MODEL="claude-3-opus-20240229"
 ```
 
@@ -123,7 +123,7 @@ export MCP_SCANNER_LLM_MODEL="claude-3-opus-20240229"
 
 ```python
 config = Config(
-    llm_provider_api_key=<REDACTED>,
+    llm_provider_api_key="your-google-api-key",
     llm_model="gemini/gemini-pro",
     llm_temperature=0.1,
     llm_max_tokens=1000,
@@ -132,7 +132,7 @@ config = Config(
 
 **Environment setup:**
 ```bash
-export MCP_SCANNER_LLM_API_KEY=<REDACTED>
+export MCP_SCANNER_LLM_API_KEY="your-google-api-key"
 export MCP_SCANNER_LLM_MODEL="gemini/gemini-pro"
 ```
 
@@ -140,7 +140,7 @@ export MCP_SCANNER_LLM_MODEL="gemini/gemini-pro"
 
 ```python
 config = Config(
-    llm_provider_api_key=<REDACTED>,
+    llm_provider_api_key="your-aws-access-key-id",
     llm_model="bedrock/anthropic.claude-v2",
     llm_temperature=0.1,
     llm_max_tokens=1000,
@@ -180,7 +180,7 @@ export MCP_SCANNER_LLM_BASE_URL="http://localhost:11434"
 
 ```python
 config = Config(
-    llm_provider_api_key=<REDACTED>,
+    llm_provider_api_key="your-huggingface-token",
     llm_model="huggingface/microsoft/DialoGPT-medium",
     llm_temperature=0.1,
     llm_max_tokens=1000,
@@ -189,7 +189,7 @@ config = Config(
 
 **Environment setup:**
 ```bash
-export MCP_SCANNER_LLM_API_KEY=<REDACTED>
+export MCP_SCANNER_LLM_API_KEY="your-huggingface-token"
 export MCP_SCANNER_LLM_MODEL="huggingface/microsoft/DialoGPT-medium"
 ```
 
@@ -204,7 +204,7 @@ from mcpscanner.core.models import AnalyzerEnum
 
 async def scan_with_openai():
     config = Config(
-        llm_provider_api_key=<REDACTED>,
+        llm_provider_api_key="sk-your-openai-key",
         llm_model="gpt-4",
     )
 
@@ -217,7 +217,7 @@ async def scan_with_openai():
 
 async def scan_with_azure():
     config = Config(
-        llm_provider_api_key=<REDACTED>,
+        llm_provider_api_key="your-azure-key",
         llm_model="azure/gpt-4",
         llm_base_url="https://your-resource.openai.azure.com/",
         llm_api_version="2024-02-01",
@@ -232,7 +232,7 @@ async def scan_with_azure():
 
 async def scan_with_claude():
     config = Config(
-        llm_provider_api_key=<REDACTED>,
+        llm_provider_api_key="your-anthropic-key",
         llm_model="claude-3-opus-20240229",
     )
 
@@ -248,19 +248,19 @@ async def scan_with_claude():
 
 ```bash
 # OpenAI
-export MCP_SCANNER_LLM_API_KEY=<REDACTED>
+export MCP_SCANNER_LLM_API_KEY="sk-your-openai-key"
 export MCP_SCANNER_LLM_MODEL="gpt-4"
 uv run mcp-scanner --analyzers llm --server-url https://your-server/sse
 
 # Azure OpenAI
-export MCP_SCANNER_LLM_API_KEY=<REDACTED>
+export MCP_SCANNER_LLM_API_KEY="your-azure-key"
 export MCP_SCANNER_LLM_MODEL="azure/gpt-4"
 export MCP_SCANNER_LLM_BASE_URL="https://your-resource.openai.azure.com/"
 export MCP_SCANNER_LLM_API_VERSION="2024-02-01"
 uv run mcp-scanner --analyzers llm --server-url https://your-server/sse
 
 # Anthropic Claude
-export MCP_SCANNER_LLM_API_KEY=<REDACTED>
+export MCP_SCANNER_LLM_API_KEY="your-anthropic-key"
 export MCP_SCANNER_LLM_MODEL="claude-3-opus-20240229"
 uv run mcp-scanner --analyzers llm --server-url https://your-server/sse
 
@@ -286,7 +286,7 @@ from mcpscanner.core.analyzers import LLMAnalyzer
 async def test_llm_provider():
     # Configure your provider here
     config = Config(
-        llm_provider_api_key=<REDACTED>,
+        llm_provider_api_key="your-api-key",
         llm_model="your-model",
         llm_base_url="your-base-url",  # if needed
         llm_api_version="your-api-version",  # if needed
@@ -415,14 +415,14 @@ You can configure different providers for different use cases:
 ```python
 # High-accuracy provider for critical analysis
 critical_config = Config(
-    llm_provider_api_key=<REDACTED>,
+    llm_provider_api_key="your-gpt4-key",
     llm_model="gpt-4",
     llm_temperature=0.0,  # More deterministic
 )
 
 # Fast provider for bulk analysis
 bulk_config = Config(
-    llm_provider_api_key=<REDACTED>,
+    llm_provider_api_key="your-gpt35-key",
     llm_model="gpt-3.5-turbo",
     llm_temperature=0.1,
     llm_max_tokens=500,  # Faster responses

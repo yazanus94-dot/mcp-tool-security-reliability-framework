@@ -130,7 +130,7 @@ class Scanner:
 
     Example:
         >>> from mcpscanner import Config, Scanner
-        >>> config = Config(api_key=<REDACTED>, endpoint_url="https://eu.api.inspect.aidefense.security.cisco.com/api/v1")
+        >>> config = Config(api_key="your_api_key", endpoint_url="https://eu.api.inspect.aidefense.security.cisco.com/api/v1")
         >>> scanner = Scanner(config)
         >>> # Scan a specific tool on a remote server
         >>> result = await scanner.scan_remote_server_tool("https://mcp-server.example.com", "tool_name")

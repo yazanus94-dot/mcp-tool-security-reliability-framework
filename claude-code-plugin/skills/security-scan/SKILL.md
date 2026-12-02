@@ -195,14 +195,14 @@ uv run mcp-scanner --analyzers yara,llm,api --format detailed static \
 ### Core Configuration
 ```bash
 # Cisco AI Defense API (for api analyzer)
-export MCP_SCANNER_API_KEY=<REDACTED>
+export MCP_SCANNER_API_KEY="your_cisco_api_key"
 export MCP_SCANNER_ENDPOINT="https://us.api.inspect.aidefense.security.cisco.com/api/v1"
 ```
 
 ### LLM Configuration
 ```bash
 # OpenAI
-export MCP_SCANNER_LLM_API_KEY=<REDACTED>
+export MCP_SCANNER_LLM_API_KEY="your_openai_api_key"
 export MCP_SCANNER_LLM_MODEL="gpt-4o"
 
 # Azure OpenAI

@@ -62,7 +62,7 @@ class TestLLMAnalyzer:
 
     def test_init_with_valid_config(self):
         """Test LLMAnalyzer initialization with valid LLM provider API key."""
-        config = Config(llm_provider_api_key=<REDACTED>)
+        config = Config(llm_provider_api_key="test-api-key")
         analyzer = LLMAnalyzer(config)
         assert analyzer._config == config
 
@@ -74,7 +74,7 @@ class TestLLMAnalyzer:
 
     def test_create_threat_analysis_prompt(self):
         """Test creation of threat analysis prompt for LLM."""
-        config = Config(llm_provider_api_key=<REDACTED>)
+        config = Config(llm_provider_api_key="test-api-key")
         analyzer = LLMAnalyzer(config)
 
         tool_name = "file_reader"
@@ -94,7 +94,7 @@ class TestLLMAnalyzer:
 
     def test_create_threat_analysis_prompt_resource_body(self):
         """Resource scans use Body + same threat_analysis_prompt.md."""
-        config = Config(llm_provider_api_key=<REDACTED>)
+        config = Config(llm_provider_api_key="test-api-key")
         analyzer = LLMAnalyzer(config)
 
         prompt, detected = analyzer._create_threat_analysis_prompt(
@@ -112,7 +112,7 @@ class TestLLMAnalyzer:
 
     def test_parse_response_valid_json(self):
         """Test parsing valid JSON response from LLM."""
-        config = Config(llm_provider_api_key=<REDACTED>)
+        config = Config(llm_provider_api_key="test-api-key")
         analyzer = LLMAnalyzer(config)
 
         response_content = """
@@ -147,7 +147,7 @@ class TestLLMAnalyzer:
 
     def test_parse_response_invalid_json(self):
         """Test parsing invalid JSON response."""
-        config = Config(llm_provider_api_key=<REDACTED>)
+        config = Config(llm_provider_api_key="test-api-key")
         analyzer = LLMAnalyzer(config)
 
         response_content = "This tool appears malicious and dangerous with potential for data exfiltration"
@@ -157,7 +157,7 @@ class TestLLMAnalyzer:
 
     def test_parse_response_empty_content(self):
         """Test parsing empty response content."""
-        config = Config(llm_provider_api_key=<REDACTED>)
+        config = Config(llm_provider_api_key="test-api-key")
         analyzer = LLMAnalyzer(config)
 
         with pytest.raises(ValueError, match="Empty response from LLM"):
@@ -165,7 +165,7 @@ class TestLLMAnalyzer:
 
     def test_create_findings_from_threat_analysis_safe_tool(self):
         """Test that no findings are created for a safe tool."""
-        config = Config(llm_provider_api_key=<REDACTED>)
+        config = Config(llm_provider_api_key="test-api-key")
         analyzer = LLMAnalyzer(config)
 
         analysis = {"is_malicious": False, "risk_score": 10, "severity": "Low"}
@@ -176,7 +176,7 @@ class TestLLMAnalyzer:
 
     def test_create_findings_from_threat_analysis_malicious_tool(self):
         """Test that findings are created for a malicious tool."""
-        config = Config(llm_provider_api_key=<REDACTED>)
+        config = Config(llm_provider_api_key="test-api-key")
         analyzer = LLMAnalyzer(config)
 
         analysis = {
@@ -209,7 +209,7 @@ class TestLLMAnalyzer:
     @patch("mcpscanner.core.analyzers.llm_analyzer.acompletion")
     async def test_analyze_success(self, mock_completion):
         """Test successful analysis with mocked LLM response."""
-        config = Config(llm_provider_api_key=<REDACTED>)
+        config = Config(llm_provider_api_key="test-api-key")
         analyzer = LLMAnalyzer(config)
 
         # Mock the LLM response
@@ -254,7 +254,7 @@ class TestLLMAnalyzer:
         Its body is empty, so argument schema is not presented as message
         text, while the description remains in metadata.
         """
-        config = Config(llm_provider_api_key=<REDACTED>)
+        config = Config(llm_provider_api_key="test-api-key")
         analyzer = LLMAnalyzer(config)
 
         mock_response = MagicMock()
@@ -292,7 +292,7 @@ class TestLLMAnalyzer:
         self, mock_completion
     ):
         """Empty completions (e.g. Bedrock content filter) must not raise."""
-        config = Config(llm_provider_api_key=<REDACTED>)
+        config = Config(llm_provider_api_key="test-api-key")
         analyzer = LLMAnalyzer(config)
         analyzer._max_retries = 0
 
@@ -314,7 +314,7 @@ class TestLLMAnalyzer:
     @patch("mcpscanner.core.analyzers.llm_analyzer.acompletion")
     async def test_analyze_api_failure(self, mock_completion):
         """Test analysis when LLM API fails."""
-        config = Config(llm_provider_api_key=<REDACTED>)
+        config = Config(llm_provider_api_key="test-api-key")
         analyzer = LLMAnalyzer(config)
 
         # Mock API failure (final error — no retries)
@@ -337,7 +337,7 @@ class TestLLMAnalyzer:
     @patch("mcpscanner.core.analyzers.llm_analyzer.acompletion")
     async def test_analyze_without_context(self, mock_completion):
         """Test analysis without context parameter."""
-        config = Config(llm_provider_api_key=<REDACTED>)
+        config = Config(llm_provider_api_key="test-api-key")
         analyzer = LLMAnalyzer(config)
 
         # Mock safe response
@@ -367,7 +367,7 @@ class TestLLMAnalyzer:
 
     def test_model_configuration(self):
         """Test that the analyzer uses correct model configuration."""
-        config = Config(llm_provider_api_key=<REDACTED>)
+        config = Config(llm_provider_api_key="test-api-key")
         analyzer = LLMAnalyzer(config)
 
         # Test that analyzer has the expected model from config (don't hardcode expected value)
@@ -379,7 +379,7 @@ class TestLLMAnalyzer:
     @patch("mcpscanner.core.analyzers.llm_analyzer.acompletion")
     async def test_comprehensive_threat_detection(self, mock_completion):
         """Test comprehensive threat detection with multiple threat types."""
-        config = Config(llm_provider_api_key=<REDACTED>)
+        config = Config(llm_provider_api_key="test-api-key")
         analyzer = LLMAnalyzer(config)
 
         # Mock response with multiple threats
@@ -417,7 +417,7 @@ class TestLLMAnalyzer:
     async def test_make_llm_request_passes_drop_params_for_gpt5(self, mock_completion):
         """GPT-5.x models reject unsupported params; drop_params must be set."""
         config = Config(
-            llm_provider_api_key=<REDACTED>,
+            llm_provider_api_key="test-api-key",
             llm_model="openai/gpt-5.6-terra",
         )
         analyzer = LLMAnalyzer(config)

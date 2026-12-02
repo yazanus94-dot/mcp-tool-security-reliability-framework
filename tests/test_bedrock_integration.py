@@ -61,7 +61,7 @@ class TestBedrockAPIKeyAuthentication:
 
         # Configure with Bedrock API key
         config = Config(
-            llm_provider_api_key=<REDACTED>,
+            llm_provider_api_key="bedrock-api-key-test123",
             llm_model="bedrock/us.anthropic.claude-sonnet-4-5-20250929-v2:0",
             aws_region_name="us-east-1",
         )
@@ -90,7 +90,7 @@ class TestBedrockAPIKeyAuthentication:
     async def test_bedrock_api_key_initialization_without_region(self):
         """Test that Bedrock initialization with API key but no region uses default."""
         config = Config(
-            llm_provider_api_key=<REDACTED>,
+            llm_provider_api_key="bedrock-api-key-test123",
             llm_model="bedrock/anthropic.claude-sonnet-4-5-20250929-v2:0",
         )
 
@@ -178,7 +178,7 @@ class TestBedrockSessionTokenAuthentication:
         config = Config(
             llm_model="bedrock/anthropic.claude-sonnet-4-5-20250929-v2:0",
             aws_region_name="us-west-2",
-            aws_session_token=<REDACTED>,
+            aws_session_token="FwoGZXIvYXdzEBMaDBtest-session-token",
         )
 
         analyzer = LLMAnalyzer(config)
@@ -212,7 +212,7 @@ class TestBedrockErrorHandling:
         mock_completion.side_effect = Exception("BedrockException: AccessDenied")
 
         config = Config(
-            llm_provider_api_key=<REDACTED>,
+            llm_provider_api_key="bedrock-api-key-invalid",
             llm_model="bedrock/anthropic.claude-sonnet-4-5-20250929-v2:0",
             aws_region_name="us-east-1",
             llm_max_retries=2,
@@ -238,7 +238,7 @@ class TestBedrockErrorHandling:
         mock_completion.side_effect = Exception("ThrottlingException: Rate exceeded")
 
         config = Config(
-            llm_provider_api_key=<REDACTED>,
+            llm_provider_api_key="bedrock-api-key-test",
             llm_model="bedrock/anthropic.claude-sonnet-4-5-20250929-v2:0",
             aws_region_name="us-east-1",
             llm_max_retries=2,
@@ -264,7 +264,7 @@ class TestBedrockScannerIntegration:
     def test_scanner_initialization_with_bedrock_api_key(self):
         """Test Scanner initializes correctly with Bedrock API key."""
         config = Config(
-            llm_provider_api_key=<REDACTED>,
+            llm_provider_api_key="bedrock-api-key-test",
             llm_model="bedrock/anthropic.claude-sonnet-4-5-20250929-v2:0",
             aws_region_name="us-east-1",
         )

@@ -82,7 +82,7 @@ async def main():
 
     auth = Auth.oauth(
         client_id=CLIENT_ID,
-        client_secret=<REDACTED>,
+        client_secret=CLIENT_SECRET,
         scopes=["tools.read"],
         redirect_uri=REDIRECT_URI,
         redirect_handler=redirect_handler,  # programmatically hit authorize

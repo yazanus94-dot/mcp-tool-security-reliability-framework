@@ -23,7 +23,7 @@ echo "========================================================================"
 echo ""
 
 # Set environment variables (make sure these are set in your environment)
-# export MCP_SCANNER_LLM_API_KEY=<REDACTED>
+# export MCP_SCANNER_LLM_API_KEY="your-api-key-here"
 # export MCP_SCANNER_LLM_BASE_URL="https://your-llm-endpoint.com/"
 # export MCP_SCANNER_LLM_MODEL="your-model"
 # export MCP_SCANNER_LLM_API_VERSION="your-version"

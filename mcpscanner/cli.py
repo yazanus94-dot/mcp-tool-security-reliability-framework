@@ -318,7 +318,8 @@ def _build_config(
     # constants / env vars inside Config.__init__.
     if AnalyzerEnum.VIRUSTOTAL in selected_analyzers:
         vt_api_key = os.environ.get("VIRUSTOTAL_API_KEY", "")
-        if vt_api_key=<REDACTED>["virustotal_api_key"] = vt_api_key
+        if vt_api_key:
+            config_params["virustotal_api_key"] = vt_api_key
         vt_upload = os.environ.get("MCP_SCANNER_VIRUSTOTAL_UPLOAD_FILES", "").lower()
         if vt_upload == "true":
             config_params["virustotal_upload_files"] = True

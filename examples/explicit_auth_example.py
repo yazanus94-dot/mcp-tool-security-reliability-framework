@@ -143,7 +143,7 @@ async def auth_priority_example():
     # Config with OAuth settings
     config = Config(
         oauth_client_id="config_client_id",
-        oauth_client_secret=<REDACTED>,
+        oauth_client_secret="config_secret",
         oauth_scopes=["config_scope"],
     )
     scanner = Scanner(config)
