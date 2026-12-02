@@ -62,6 +62,7 @@ def temp_json_file():
     temp_file = tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False)
     yield temp_file.name
     # Cleanup
+    temp_file.close()
     Path(temp_file.name).unlink(missing_ok=True)
 
 

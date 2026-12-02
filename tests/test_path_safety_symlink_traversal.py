@@ -32,6 +32,29 @@ allowed — they are common in legitimate trees (e.g. ``node_modules/.bin``).
 
 from __future__ import annotations
 
+import tempfile as _tempfile
+from pathlib import Path as _Path
+import pytest as _pytest
+
+
+def _can_create_symlinks() -> bool:
+    try:
+        with _tempfile.TemporaryDirectory() as _tmpdir:
+            _src = _Path(_tmpdir) / "target.txt"
+            _dst = _Path(_tmpdir) / "link.txt"
+            _src.write_text("ok", encoding="utf-8")
+            _dst.symlink_to(_src)
+            return True
+    except OSError:
+        return False
+
+
+pytestmark = _pytest.mark.skipif(
+    not _can_create_symlinks(),
+    reason="Host OS/user lacks privilege to create symlinks (e.g., Windows without Developer Mode)",
+)
+
+
 import os
 import sys
 from pathlib import Path

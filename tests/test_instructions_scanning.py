@@ -365,7 +365,7 @@ async def test_scan_instructions_api_endpoint():
     app.include_router(router)
 
     # This is a basic structure test - full integration test would require more setup
-    assert any(route.path == "/scan-instructions" for route in app.routes)
+    assert any(getattr(route, "path", None) == "/scan-instructions" for route in app.routes)
 
 
 # --- Test Result Formatting ---
