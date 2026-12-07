@@ -7,6 +7,8 @@
 [![Cisco AI Defense](https://img.shields.io/badge/Cisco-AI%20Defense-049fd9?logo=cisco&logoColor=white)](https://www.cisco.com/site/us/en/products/security/ai-defense/index.html)
 [![AI Security and Safety Framework](https://img.shields.io/badge/AI%20Security-Framework-orange)](https://learn-cloudsecurity.cisco.com/ai-security-framework)
 
+> **Portfolio adaptation:** This repository is a portfolio adaptation of [Cisco AI Defense's MCP Scanner](https://github.com/cisco-ai-defense/mcp-scanner). The upstream scanner engines, CLI/SDK, YARA rules, and original documentation are Cisco AI Defense work. Independent additions in this repository are the FastAPI/Vercel demo wrapper (`app.py`), portfolio documentation (`PORTFOLIO_NOTES.md`), and sanitization of local environment and configuration for public use. This repository does not claim ownership of Cisco's original functionality; the upstream Apache 2.0 license is preserved in [LICENSE](LICENSE).
+
 A Python tool for scanning MCP (Model Context Protocol) servers and tools for potential security findings. The MCP Scanner combines Cisco AI Defense inspect API, YARA rules and LLM-based analysis to detect malicious MCP tools.
 
 ## Overview
